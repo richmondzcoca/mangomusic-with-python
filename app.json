@@ -1,0 +1,16 @@
+{
+  "name": "MangoMusic",
+  "displayName": "MangoMusic",
+  "plugins": ["expo-video"],
+  "expo": {
+    "plugins": [
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": true,
+          "supportsPictureInPicture": true
+        }
+      ]
+    ]
+  }
+}
