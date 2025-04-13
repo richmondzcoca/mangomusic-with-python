@@ -118,9 +118,10 @@ To learn more about React Native, take a look at the following resources:
 3. Then run update version, `bun version:major|minor|patch`, this will update the `package.json` on root directory and `mango-music-apk/version.txt` version
 4. Change directory to `mango-music-apk` folder
 5. `git add .`, `git commit -m Version {version number}`, `git push`
-6. Build the app, upload the apk on to MangoApp google drive
-7. Once uploaded, go to root directory, `git add .`, `git commit -m Version {version number}`
-8. `git push`, to push root folder
+6. Change directory to root folder, `git add .`, `git commit -m Version {version number}`
+7. Build the app, upload the apk on to MangoApp google drive
+8. Once uploaded, go to root directory, `git add .`, `git commit -m Version {version number}`
+9. `git push`, to push root folder
 
 # Material Icon
 
