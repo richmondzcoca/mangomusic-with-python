@@ -727,7 +727,7 @@ export const useFunction = () => {
             isDownloading: true,
           });
 
-          const url = downloadFormatUrl(videoId);
+          const url = await downloadFormatUrl(videoId);
           const fetchResult = ReactNativeBlobUtil.config(config).fetch(
             'GET',
             url,
@@ -1009,8 +1009,11 @@ export const useFunction = () => {
     return title?.replace(/[^\w\s]/gi, '');
   };
 
-  const downloadFormatUrl = (videoId?: string) => {
-    return `${DOWNLOAD_URL}${videoId}?audioOnly=${!showVideo}`;
+  const downloadFormatUrl = async (videoId?: string) => {
+    if (!showVideo) {
+      return `${DOWNLOAD_URL}${videoId}?audioOnly=${!showVideo}`;
+    }
+    return (await getInfo(videoId)).url;
   };
 
   const allSearchData = useMemo(

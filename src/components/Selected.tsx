@@ -135,11 +135,20 @@ export const Selected: React.FC<Props> = memo(
       setContentsDataArray?.(contentsData?.filter(item => !item?.isSelected));
     };
 
-    const handleDeleteDownload = () => {
-      allData?.forEach(item => {
+    const handleDeleteDownload = async () => {
+      if (!allData) {return}
+      for (const item of allData) {
         if (item?.isSelected! > 0 && item?.videoId) {
           if (item?.musicPath) {
-            ReactNativeBlobUtil.fs.unlink(item.musicPath);
+            await ReactNativeBlobUtil.fs.unlink(item.musicPath);
+            // Remove folder if empty
+            const split = item?.musicPath?.split('/');
+            split?.splice(-1);
+            const folderName = split?.join('/');
+            const folderLength = (await ReactNativeBlobUtil.fs.ls(folderName)).length;
+            if (!folderLength) {
+              await ReactNativeBlobUtil.fs.unlink(folderName);
+            }
           }
           setContentsData?.({
             ...item,
@@ -152,7 +161,7 @@ export const Selected: React.FC<Props> = memo(
             ...downloadProgress,
           });
         }
-      });
+      }
     };
 
     const handleDownloadQueue = () => {
