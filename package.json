@@ -1,6 +1,6 @@
 {
   "name": "mango-music",
-  "version": "5.2.3",
+  "version": "5.2.4",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
