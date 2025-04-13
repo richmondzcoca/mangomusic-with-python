@@ -84,7 +84,7 @@ android {
 
     namespace "com.mangomusic"
     defaultConfig {
-        applicationId "com.mangomusic"
+        applicationId "com.mangomusicdev"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 148
