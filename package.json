@@ -1,6 +1,6 @@
 {
   "name": "mango-music",
-  "version": "5.2.3",
+  "version": "5.2.4",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -18,8 +18,8 @@
     "version:major": "npm version major",
     "version:minor": "npm version minor",
     "version:patch": "npm version patch",
-    "open": "explorer android\\app\\build\\outputs\\apk\\release && bun rename",
-    "rename": "mv android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/mango-music.apk"
+    "open": "npm run rename && explorer android\\app\\build\\outputs\\apk\\release",
+    "rename": "mv android\\app\\build\\outputs\\apk\\release\\app-release.apk android\\app\\build\\outputs\\apk\\release\\mango-music.apk"
   },
   "dependencies": {
     "@react-native-community/checkbox": "^0.5.17",

@@ -65,7 +65,7 @@ export const STORAGE_DOWNLOAD_URL =
 export const storage = new MMKVLoader().initialize();
 
 const DOWNLOAD_URL = 'http://localhost:3000/download/';
-const WATCH_URL = 'http://localhost:3000/stream/';
+const WATCH_URL = 'http://localhost:3000/get-url/';
 export const APP_TITLE = 'MangoMusic';
 
 const taskRandom = async () => {
@@ -495,9 +495,9 @@ export const useFunction = () => {
   }, [setContentsData]);
 
   const getInfo = useCallback(
-    (videoId?: string) => {
+    async (videoId?: string) => {
       const isAudioOnly = !showVideo;
-      const url = `${WATCH_URL}${videoId}`;
+      const url = await (await fetch(`${WATCH_URL}${videoId}`)).json();
 
       return {
         url,
@@ -802,7 +802,7 @@ export const useFunction = () => {
       videoId,
       type === 'next',
     );
-    const info = !nextItem?.musicPath ? getInfo(nextItem?.videoId) : undefined;
+    const info = !nextItem?.musicPath ? await getInfo(nextItem?.videoId) : undefined;
 
     setPlayer({
       ...player,
@@ -856,28 +856,32 @@ export const useFunction = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [videoPlayer]);
 
-  const getInfoUrl = async (videoId?: string) => {
-    if (!videoId) {
-      return;
-    }
-    let path = {
-      url: '',
-      isAudioOnly: false,
-    };
-    if (player?.item?.musicPath) {
-      path.url = player?.item?.musicPath;
-    } else {
-      const videoInfo = getInfo(videoId);
-      path.url = videoInfo?.url;
-    }
-    setPlayer(prev => ({
-      ...prev,
-      url: path.url,
-      item: {
-        ...prev?.item,
-      },
-    }));
-  };
+  const getInfoUrl = useCallback(
+    async (videoId?: string) => {
+      if (!videoId) {
+        return;
+      }
+      let path = {
+        url: '',
+        isAudioOnly: false,
+      };
+      if (player?.item?.musicPath) {
+        path.url = player?.item?.musicPath;
+      } else {
+        const videoInfo = await getInfo(videoId);
+        path.url = videoInfo?.url;
+      }
+      setPlayer(prev => ({
+        ...prev,
+        url: path.url,
+        item: {
+          ...prev?.item,
+        },
+      }));
+    },
+    [getInfo, player?.item?.musicPath],
+  )
+  ;
 
   const deleteExistingAPK = useCallback(async () => {
     try {
@@ -1544,7 +1548,7 @@ export const useFunction = () => {
     }
     const {nextPlayVideoId, nextPoster, musicPath, nextItem} = getNextVideoId();
     setPoster(nextPoster);
-    const url = musicPath ?? getInfo(nextItem?.videoId)?.url;
+    const url = musicPath ?? (await getInfo(nextItem?.videoId)).url;
     setContentsData?.(
       {
         videoId: nextPlayVideoId,

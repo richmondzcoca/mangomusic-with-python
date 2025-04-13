@@ -1,5 +1,5 @@
 const sendMessage = message => {
-  if (process.platform !== 'darwin') {
+  if (process.platform !== 'darwin' && process.platform !== 'win32') {
     const rn_bridge = require('rn-bridge');
     rn_bridge.channel.on('message', msg => {
       rn_bridge.channel.send(msg);
@@ -23,6 +23,12 @@ try {
 
   app.get('/', (req, res) => {
     res.send('Hello World!');
+  });
+
+  app.get('/get-url/:id', async (req, res) => {
+    const videoId = req.params.id;
+    const info = await ytdl.getInfo(videoId);
+    return res.json(info.formats.filter(item => item.hasAudio && item.hasVideo)?.[0]?.url ?? '');
   });
 
   const stream = async (videoId, url, res, range) => {
