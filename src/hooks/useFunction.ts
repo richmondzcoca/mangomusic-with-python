@@ -208,6 +208,7 @@ export const useFunction = () => {
   const [isBackground, setIsBackground] = useState(false);
   const [tabBarHeight, setTabBarHeight] = useState<number>();
   const [isLoading, setIsLoading] = useState(false);
+  const [isLock, setIsLock] = useState(false);
 
   const toggleBackground = useCallback(async () => {
     let playing = BackgroundJob.isRunning();
@@ -377,7 +378,6 @@ export const useFunction = () => {
       playerParam.play();
       playerParam.audioMixingMode = 'mixWithOthers';
       playerParam.addListener('statusChange', data => {
-        console.log(data.status);
         setIsLoading(data.status !== 'readyToPlay' && data.status !== 'loading');
         setIsBuffering(data.status !== 'readyToPlay');
       });
@@ -1739,5 +1739,7 @@ export const useFunction = () => {
     setTabBarHeight,
     isLoading,
     setIsLoading,
+    isLock,
+    setIsLock,
   };
 };

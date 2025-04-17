@@ -12,6 +12,8 @@ const PlayerControls = () => {
     isFullScreen,
     showPlayerControls,
     shuffleIsOn,
+    isLock,
+    setIsLock,
     playNext,
     setIsFullScreen,
     handlePlayer,
@@ -24,18 +26,28 @@ const PlayerControls = () => {
     handlePlayer(true);
   };
   const handleNext = () => playNext?.(player?.item?.videoId, 'next');
-  const handleFullScreen = async () => {
-    setIsFullScreen(true);
+  const handleFullScreen = () => {
+    setIsFullScreen(!isFullScreen);
   };
   const styles = styling({
     shuffleIsOn,
   });
   const memoizeSeekSlider = useMemo(() => <SeekSlider />, []);
+  const handleLock = () => {
+    setIsLock(!isLock);
+  };
   return (
     <>
       {showPlayerControls && (
         <>
           <View style={styles.container1}>
+            {
+              isFullScreen && (
+                <TouchableOpacity onPress={handleLock} style={styles.padding20}>
+                  <MaterialIcon name="lock" size={30} color="white" />
+                </TouchableOpacity>
+              )
+            }
             <TouchableOpacity onPress={handlePrevious} style={styles.padding20}>
               <MaterialIcon name="skip-previous" size={30} color="white" />
             </TouchableOpacity>
@@ -54,6 +66,11 @@ const PlayerControls = () => {
             {!isFullScreen && (
               <TouchableOpacity onPress={handleFullScreen}>
                 <MaterialIcon name="fullscreen" size={30} color="white" />
+              </TouchableOpacity>
+            )}
+            {isFullScreen && (
+              <TouchableOpacity onPress={handleFullScreen}>
+                <MaterialIcon name="fullscreen-exit" size={30} color="white" />
               </TouchableOpacity>
             )}
             {/* <TouchableOpacity>
