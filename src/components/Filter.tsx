@@ -79,7 +79,7 @@ const Filter = () => {
     <>
       {
         <View style={styles.view1}>
-          {route.name !== 'DownloadQueue' && (
+          {route.name !== 'DownloadQueue' && route.name !== 'Playlist' && (
             <View style={styles.view2}>
               <TouchableOpacity
                 onPress={handleBrowse}
@@ -124,7 +124,7 @@ const Filter = () => {
                   />
                 </TouchableOpacity>
               </View>
-              <View style={styles.view4}>
+              {/* <View style={styles.view4}>
                 <TouchableOpacity
                   onPress={handlePressPlaylist}
                   style={styles.touchable7}>
@@ -134,7 +134,7 @@ const Filter = () => {
                     color={playlistIsOn ? 'black' : 'white'}
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
             </View>
           )}
           {route.name === 'Downloaded' && showFilter && (
@@ -191,6 +191,7 @@ const styling = ({
     view4: {
       flexDirection: 'row',
       alignItems: 'center',
+      marginRight: 5,
     },
     touchable1: {
       padding: 5,

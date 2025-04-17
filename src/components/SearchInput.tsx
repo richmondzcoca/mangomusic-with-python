@@ -136,7 +136,7 @@ const SearchInput = ({
 
   return (
     <>
-      {showSearchInput && route.name !== 'DownloadQueue' && (
+      {showSearchInput && route.name !== 'DownloadQueue' && route.name !== 'Playlist' && (
         <View style={styles.view1}>
           {isSearchModalOpen && (
             <TouchableOpacity onPress={handlePress}>

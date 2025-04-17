@@ -1,5 +1,6 @@
 import React, {memo} from 'react';
 import {
+  Alert,
   Button,
   FlatList,
   StyleSheet,
@@ -136,7 +137,7 @@ export const Selected: React.FC<Props> = memo(
     };
 
     const handleDeleteDownload = async () => {
-      if (!allData) {return}
+      if (!allData) {return;}
       for (const item of allData) {
         if (item?.isSelected! > 0 && item?.videoId) {
           if (item?.musicPath) {
@@ -178,27 +179,36 @@ export const Selected: React.FC<Props> = memo(
       rootScreenNavigation?.navigate('DownloadQueue');
     };
 
+    const handleAddPlaylist = () => {
+      Alert.alert('test');
+    };
+
     return (
       showSelected && (
-        <View style={styles.view1}>
-          <View style={styles.view2}>
-            <View style={styles.gap5}>
-              {selectedRouteName === 'Home' && (
+        <View style={styles.view0}>
+          <View style={{width: '50%'}}>
+            <Button color="#545B77" title="Add to Playlist" onPress={handleAddPlaylist} />
+          </View>
+          <View style={styles.view1}>
+            <View style={styles.view2}>
+              <View style={styles.gap5}>
+                {selectedRouteName === 'Home' && (
+                  <Button
+                    color="#545B77"
+                    title="Download Queue"
+                    onPress={handleDownloadQueue}
+                  />
+                )}
+                <Button color="#545B77" title="Arrange" onPress={handleArrange} />
+              </View>
+              <View style={styles.gap5}>
                 <Button
                   color="#545B77"
-                  title="Download Queue"
-                  onPress={handleDownloadQueue}
+                  title="Delete Download"
+                  onPress={handleDeleteDownload}
                 />
-              )}
-              <Button color="#545B77" title="Arrange" onPress={handleArrange} />
-            </View>
-            <View style={styles.gap5}>
-              <Button
-                color="#545B77"
-                title="Delete Download"
-                onPress={handleDeleteDownload}
-              />
-              <Button color="#545B77" title="Delete" onPress={handleDelete} />
+                <Button color="#545B77" title="Delete" onPress={handleDelete} />
+              </View>
             </View>
           </View>
           <View style={styles.view3}>
@@ -213,12 +223,15 @@ export const Selected: React.FC<Props> = memo(
 );
 
 const styles = StyleSheet.create({
-  view1: {
+  view0: {
     padding: 10,
+    backgroundColor: 'black',
+    gap: 5,
+  },
+  view1: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'black',
     marginBottom: -1,
   },
   view2: {gap: 5, flexDirection: 'row', alignItems: 'flex-start'},
