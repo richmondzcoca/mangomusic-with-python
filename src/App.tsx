@@ -16,6 +16,8 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {SearchDataItemsInterface} from './interface';
 import DownloadQueueScreen from './screens/DownloadQueueScreen';
 import GlobalLayout from './components/GlobalLayout';
+// import PlayListScreen from './screens/PlaylistScreen';
+// import Title from './components/Title';
 
 export type RootStackParamList = {
   HomeRoot: undefined;
@@ -84,6 +86,10 @@ const App = () => {
     () => <MaterialIcon name="queue" color="white" size={20} />,
     [],
   );
+  // const PlaylistIcon = useCallback(
+  //   () => <MaterialIcon name="queue-music" color="white" size={20} />,
+  //   [],
+  // );
   const screenOptions: BottomTabNavigationOptions = {
     headerShown: false,
     tabBarShowLabel: false,
@@ -133,6 +139,25 @@ const App = () => {
     },
     headerTitle: 'Download Queue',
   };
+  // const playListOptions: BottomTabNavigationOptions = {
+  //   tabBarIcon: PlaylistIcon,
+  //   tabBarIconStyle: {
+  //     flex: 1,
+  //   },
+  //   headerShown: true,
+  //   headerStyle: {
+  //     backgroundColor: '#202121',
+  //   },
+  //   headerTitleStyle: {
+  //     color: 'white',
+  //   },
+  //   headerTitle: 'Playlist',
+  //   headerRight: useCallback(
+  //     () => <Title />,
+  //     [],
+  //   )
+  //   ,
+  // };
   return (
     <GlobalProvider>
       <Layout>
@@ -153,6 +178,11 @@ const App = () => {
               component={DownloadQueueScreen}
               options={downloadQueueOptions}
             />
+            {/* <Tab.Screen
+              name="Playlist"
+              component={PlayListScreen}
+              options={playListOptions}
+            /> */}
           </Tab.Navigator>
         </NavigationContainer>
       </Layout>

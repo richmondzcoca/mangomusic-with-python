@@ -107,7 +107,7 @@ export type TPlayer = {
   isAudioOnly?: boolean;
 };
 
-export type TScreenId = 'home' | 'downloaded' | 'playlist' | 'downloadqueue';
+export type TScreenId = 'home' | 'downloaded' | 'playlist' | 'downloadqueue' | 'playlist';
 
 export type TFilter = 'artists' | 'browse' | 'videos';
 
