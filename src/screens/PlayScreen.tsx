@@ -11,6 +11,7 @@ import MusicControl from 'react-native-music-control';
 import PlayerControls from '../components/PlayerControls';
 import Title from '../components/Title';
 import {VideoView} from 'expo-video';
+import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 
 export const STREAM_URL = 'http://localhost:3000/stream/';
 
@@ -23,6 +24,8 @@ const PlayScreen = () => {
     videoPlayer,
     isFullScreen,
     isLoading,
+    isLock,
+    setIsLock,
     getMetaData,
     setPoster,
     getInfoUrl,
@@ -70,11 +73,14 @@ const PlayScreen = () => {
 
   const handleShowControl = () => setShowControls(!showControls);
 
-  const styles = styling({isPlayerFullScreen, showControls});
+  const styles = styling({isPlayerFullScreen, showControls, isLock});
+  const handleLock = () => {
+    setIsLock(!isLock);
+  };
 
   return (
     <View style={styles.container1}>
-      {(!isFullScreen || showControls) && (
+      {(!isFullScreen || showControls) && !isLock && (
         <View style={styles.view3}>
           <Title />
         </View>
@@ -109,13 +115,26 @@ const PlayScreen = () => {
           )}
         </>
       </View>
-      {isFullScreen && (
+      {isFullScreen && !isLock && (
         <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
           <View style={styles.container7}>
             <PlayerControls />
           </View>
         </TouchableOpacity>
       )}
+      {
+        isFullScreen && isLock && (
+          <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
+            <View style={styles.container7}>
+              <View style={styles.view4}>
+                <TouchableOpacity onPress={handleLock} style={styles.touchable2}>
+                  <MaterialIcon name="lock-open" size={30} color="white" />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </TouchableOpacity>
+        )
+      }
     </View>
   );
 };
@@ -123,9 +142,11 @@ const PlayScreen = () => {
 const styling = ({
   isPlayerFullScreen,
   showControls,
+  isLock,
 }: {
   isPlayerFullScreen: boolean;
   showControls: boolean;
+  isLock: boolean;
 }) =>
   StyleSheet.create({
     view: {
@@ -146,6 +167,12 @@ const styling = ({
       right: 0,
       zIndex: 1,
       justifyContent: 'center',
+    },
+    view4: {
+      position: 'relative',
+      flex: 1,
+      width: '100%',
+      opacity: 0.3,
     },
     image: {
       resizeMode: 'contain',
@@ -190,7 +217,7 @@ const styling = ({
       left: 0,
       right: 0,
       bottom: showControls ? 0 : 1000,
-      backgroundColor: '#4b4b4b69',
+      backgroundColor: isLock ? 'transparent' : '#4b4b4b69',
       paddingInline: 20,
     },
     text1: {color: 'white', fontSize: 18, textAlign: 'center'},
@@ -212,6 +239,9 @@ const styling = ({
       display: 'flex',
       justifyContent: 'flex-end',
       zIndex: 2,
+    },
+    touchable2: {
+      padding: showControls ? 20 : 0,
     },
   });
 
