@@ -138,7 +138,7 @@ https://drive.usercontent.google.com/download?id=19vNn8HKS0J6WTY8D44FefOlcQZparJ
 # To Build
 
 1. Run `bun build:android`
-2. After successful build, open output apk folder `android/app/build/outputs/apk/release`
+2. After successful build, run `npm run open`
 
 ## Package Patching
 

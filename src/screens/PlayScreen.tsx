@@ -47,6 +47,12 @@ const PlayScreen = () => {
   }, [getMetaData, player?.item]);
 
   useEffect(() => {
+    if (!isFullScreen) {
+      setShowControls(false);
+    }
+  }, [isFullScreen]);
+
+  useEffect(() => {
     if (player?.url === null) {
       getInfoUrl(item?.videoId);
     }
@@ -71,9 +77,12 @@ const PlayScreen = () => {
     });
   }, [metaData]);
 
-  const handleShowControl = () => setShowControls(!showControls);
+  const handleShowControl = () => {
+    if (!isFullScreen) {return;}
+    setShowControls(!showControls);
+  };
 
-  const styles = styling({isPlayerFullScreen, showControls, isLock});
+  const styles = styling({isPlayerFullScreen, isFullScreen, showControls, isLock});
   const handleLock = () => {
     setIsLock(!isLock);
   };
@@ -104,24 +113,17 @@ const PlayScreen = () => {
                 player={videoPlayer}
                 nativeControls={false}
               />
-              {!isFullScreen && (
-                <View style={styles.container5}>
-                  <View style={styles.container6}>
-                    <PlayerControls />
-                  </View>
-                </View>
-              )}
+              <View style={styles.container5}>
+                  <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
+                    <View style={[styles.container6, styles.container7]}>
+                        <PlayerControls />
+                    </View>
+                  </TouchableOpacity>
+              </View>
             </>
           )}
         </>
       </View>
-      {isFullScreen && !isLock && (
-        <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
-          <View style={styles.container7}>
-            <PlayerControls />
-          </View>
-        </TouchableOpacity>
-      )}
       {
         isFullScreen && isLock && (
           <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
@@ -143,10 +145,12 @@ const styling = ({
   isPlayerFullScreen,
   showControls,
   isLock,
+  isFullScreen,
 }: {
   isPlayerFullScreen: boolean;
   showControls: boolean;
   isLock: boolean;
+  isFullScreen: boolean;
 }) =>
   StyleSheet.create({
     view: {
@@ -190,8 +194,14 @@ const styling = ({
       backgroundColor: 'black',
       zIndex: isPlayerFullScreen ? 1 : -1,
     },
-    container2: {alignItems: 'center', padding: 20},
-    container3: {flex: 1, alignItems: 'center', justifyContent: 'center'},
+    container2: {
+      alignItems: 'center',
+      padding: 20,
+    },
+    container3: {flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     container4: {
       position: 'absolute',
       zIndex: 2,
@@ -207,7 +217,7 @@ const styling = ({
       zIndex: 1,
     },
     container6: {
-      alignItems: 'center',
+      display: (!isLock && isFullScreen) || !isFullScreen ? 'flex' : 'none',
     },
     container7: {
       alignItems: 'center',
@@ -216,8 +226,8 @@ const styling = ({
       top: 0,
       left: 0,
       right: 0,
-      bottom: showControls ? 0 : 1000,
-      backgroundColor: isLock ? 'transparent' : '#4b4b4b69',
+      bottom: showControls || !isFullScreen ? 0 : 1000,
+      backgroundColor: isLock || !isFullScreen ? 'transparent' : '#4b4b4b69',
       paddingInline: 20,
     },
     text1: {color: 'white', fontSize: 18, textAlign: 'center'},
