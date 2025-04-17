@@ -1,5 +1,3 @@
 [submodule "mango-music-apk"]
 	path = mango-music-apk
 	url = git@github.com_mango:mang0apps/mango-music-apk.git
-[user]
-	name = Mango
