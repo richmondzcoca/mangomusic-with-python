@@ -377,8 +377,9 @@ export const useFunction = () => {
       playerParam.play();
       playerParam.audioMixingMode = 'mixWithOthers';
       playerParam.addListener('statusChange', data => {
-        setIsLoading(data.status === 'loading');
-        setIsBuffering(data.status === 'loading');
+        console.log(data.status);
+        setIsLoading(data.status !== 'readyToPlay' && data.status !== 'loading');
+        setIsBuffering(data.status !== 'readyToPlay');
       });
       playerParam.addListener('playToEnd', async () => {
         toggleBackground();
@@ -797,6 +798,8 @@ export const useFunction = () => {
   };
 
   const playNext = async (videoId?: string, type?: 'next' | 'previous') => {
+    setIsBuffering(true);
+    videoPlayer.pause();
     toggleBackground();
     const {nextItem, nextPlayVideoId} = getNextVideoId(
       videoId,
