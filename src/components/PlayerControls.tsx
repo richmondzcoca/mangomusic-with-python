@@ -4,9 +4,8 @@ import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import {Dimensions, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {useGlobalContext} from '../context/GlobalContext';
 
-const width = Dimensions.get('screen').width;
-
 const PlayerControls = () => {
+  const {width} = Dimensions.get('screen');
   const {
     player,
     isFullScreen,
@@ -31,11 +30,13 @@ const PlayerControls = () => {
   };
   const styles = styling({
     shuffleIsOn,
+    width,
   });
   const memoizeSeekSlider = useMemo(() => <SeekSlider />, []);
   const handleLock = () => {
     setIsLock(!isLock);
   };
+
   return (
     <>
       {showPlayerControls && (
@@ -84,7 +85,7 @@ const PlayerControls = () => {
   );
 };
 
-const styling = ({shuffleIsOn}: {shuffleIsOn: boolean}) =>
+const styling = ({shuffleIsOn, width}: {shuffleIsOn: boolean, width: number}) =>
   StyleSheet.create({
     container1: {
       flexDirection: 'row',
