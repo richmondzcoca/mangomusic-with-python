@@ -87,8 +87,8 @@ android {
         applicationId "com.mangomusic"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 152
-        versionName "5.3.1"
+        versionCode 153
+        versionName "5.3.2"
     }
     signingConfigs {
         debug {
