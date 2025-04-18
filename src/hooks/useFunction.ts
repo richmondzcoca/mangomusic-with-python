@@ -953,6 +953,7 @@ export const useFunction = () => {
 
   const getVideoCurrentTime = async () => {
     setIsFullScreen(false);
+    setIsLock(false);
   };
 
   useEffect(() => {

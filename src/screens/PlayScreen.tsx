@@ -78,11 +78,10 @@ const PlayScreen = () => {
   }, [metaData]);
 
   const handleShowControl = () => {
-    if (!isFullScreen) {return;}
     setShowControls(!showControls);
   };
 
-  const styles = styling({isPlayerFullScreen, isFullScreen, showControls, isLock});
+  const styles = styling({isPlayerFullScreen, showControls, isLock});
   const handleLock = () => {
     setIsLock(!isLock);
   };
@@ -113,17 +112,24 @@ const PlayScreen = () => {
                 player={videoPlayer}
                 nativeControls={false}
               />
-              <View style={styles.container5}>
-                  <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
-                    <View style={[styles.container6, styles.container7]}>
-                        <PlayerControls />
-                    </View>
-                  </TouchableOpacity>
-              </View>
+              {!isFullScreen && (
+                <View style={styles.container5}>
+                  <View style={styles.container6}>
+                    <PlayerControls />
+                  </View>
+                </View>
+              )}
             </>
           )}
         </>
       </View>
+      {isFullScreen && !isLock && (
+        <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
+          <View style={styles.container7}>
+            <PlayerControls />
+          </View>
+        </TouchableOpacity>
+      )}
       {
         isFullScreen && isLock && (
           <TouchableOpacity onPress={handleShowControl} style={styles.touchable}>
@@ -145,12 +151,10 @@ const styling = ({
   isPlayerFullScreen,
   showControls,
   isLock,
-  isFullScreen,
 }: {
   isPlayerFullScreen: boolean;
   showControls: boolean;
   isLock: boolean;
-  isFullScreen: boolean;
 }) =>
   StyleSheet.create({
     view: {
@@ -217,7 +221,7 @@ const styling = ({
       zIndex: 1,
     },
     container6: {
-      display: (!isLock && isFullScreen) || !isFullScreen ? 'flex' : 'none',
+      alignItems: 'center',
     },
     container7: {
       alignItems: 'center',
@@ -226,11 +230,16 @@ const styling = ({
       top: 0,
       left: 0,
       right: 0,
-      bottom: showControls || !isFullScreen ? 0 : 1000,
-      backgroundColor: isLock || !isFullScreen ? 'transparent' : '#4b4b4b69',
+      bottom: 0,
+      display: showControls ? 'flex' : 'none',
+      backgroundColor: isLock ? 'transparent' : '#4b4b4b69',
       paddingInline: 20,
     },
-    text1: {color: 'white', fontSize: 18, textAlign: 'center'},
+    text1: {
+      color: 'white',
+      fontSize: 18,
+      textAlign: 'center',
+    },
     text2: {color: 'gray'},
     video: {
       position: 'absolute',
