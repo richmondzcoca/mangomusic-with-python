@@ -1,11 +1,10 @@
 import React, {useMemo} from 'react';
 import SeekSlider from './SeekSlider';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
-import {Dimensions, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import {useGlobalContext} from '../context/GlobalContext';
 
 const PlayerControls = () => {
-  const {width} = Dimensions.get('screen');
   const {
     player,
     isFullScreen,
@@ -30,7 +29,6 @@ const PlayerControls = () => {
   };
   const styles = styling({
     shuffleIsOn,
-    width,
   });
   const memoizeSeekSlider = useMemo(() => <SeekSlider />, []);
   const handleLock = () => {
@@ -85,14 +83,17 @@ const PlayerControls = () => {
   );
 };
 
-const styling = ({shuffleIsOn, width}: {shuffleIsOn: boolean, width: number}) =>
+const styling = ({shuffleIsOn}: {shuffleIsOn: boolean}) =>
   StyleSheet.create({
     container1: {
       flexDirection: 'row',
       gap: 10,
       alignItems: 'center',
       justifyContent: 'center',
-      width,
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 70,
     },
     touchable: {
       position: 'absolute',
