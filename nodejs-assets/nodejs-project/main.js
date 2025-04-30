@@ -5,6 +5,8 @@ const sendMessage = message => {
       rn_bridge.channel.send(msg);
     });
     rn_bridge.channel.send(message);
+  } else {
+    console.log({message});
   }
 };
 
@@ -12,7 +14,7 @@ try {
   const {getContentUrl} = require('./getContentUrl');
   const {getHeaders} = require('./helper');
   const ytdl = require('@distube/ytdl-core');
-  const axios = require('axios');
+  // const axios = require('axios');
 
   const express = require('express');
 
@@ -106,31 +108,31 @@ try {
     }
   });
 
-  app.get('/newdownload/:id', async (req, res, next) => {
-    const audioOnly = req.query.audioOnly === 'true';
-    const videoId = req.params.id;
-    try {
-      const {contentLength, url} = await getContentUrl({
-        audioOnly,
-        videoId,
-      });
-      const headers = {
-        'Content-Length': contentLength,
-      };
-      res.writeHead(200, headers);
-      const axiosResponse = await axios({
-        method: 'get',
-        url,
-        responseType: 'stream',
-      });
-      axiosResponse.data.pipe(res);
-    } catch (error) {
-      const errorMessage = `Error newdownload app.get: ${error}`;
-      console.error(errorMessage);
-      sendMessage(errorMessage);
-      next(errorMessage);
-    }
-  });
+  // app.get('/newdownload/:id', async (req, res, next) => {
+  //   const audioOnly = req.query.audioOnly === 'true';
+  //   const videoId = req.params.id;
+  //   try {
+  //     const {contentLength, url} = await getContentUrl({
+  //       audioOnly,
+  //       videoId,
+  //     });
+  //     const headers = {
+  //       'Content-Length': contentLength,
+  //     };
+  //     res.writeHead(200, headers);
+  //     const axiosResponse = await axios({
+  //       method: 'get',
+  //       url,
+  //       responseType: 'stream',
+  //     });
+  //     axiosResponse.data.pipe(res);
+  //   } catch (error) {
+  //     const errorMessage = `Error newdownload app.get: ${error}`;
+  //     console.error(errorMessage);
+  //     sendMessage(errorMessage);
+  //     next(errorMessage);
+  //   }
+  // });
 
   app.get('/watch/:videoId', async (req, res, next) => {
     const audioOnly = req.query.audioOnly === 'true';
