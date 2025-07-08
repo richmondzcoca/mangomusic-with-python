@@ -1375,7 +1375,7 @@ export const useFunction = () => {
             setIsSearchModalOpen(true);
             return;
           }
-          fetchMusicSearchAndUpdate({
+          await fetchMusicSearchAndUpdate({
             browseId,
             filterParam: filterParam ?? filter,
             query: input,
