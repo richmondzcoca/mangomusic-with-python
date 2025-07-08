@@ -10,11 +10,10 @@
   "author": "janeasystems",
   "license": "",
   "scripts": {
-    "start": "node main.js",
-    "postinstall": "patch-package"
+    "start": "node main.js"
   },
   "dependencies": {
-    "@distube/ytdl-core": "^4.16.9",
+    "@distube/ytdl-core": "^4.16.12",
     "express": "^4.18.2",
     "patch-package": "^8.0.0"
   }

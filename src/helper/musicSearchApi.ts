@@ -407,7 +407,7 @@ export const fetchMusicSearch = async <T>({
       const songsData = await (
         await fetchBrowseEndpoint(
           filter === 'artists'
-            ? contentsMap.get('Songs')
+            ? contentsMap.get('Songs') ?? contentsMap.get('Top songs')
             : contentsMap.get('Videos'),
         )
       ).json();
