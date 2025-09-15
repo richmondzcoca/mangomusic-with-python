@@ -20,7 +20,6 @@ import {
   TSuggestion,
 } from '../interface';
 import changeNavigationBarColor from 'react-native-navigation-bar-color';
-import nodejs from 'nodejs-mobile-react-native';
 import {
   Alert,
   AppState,
@@ -58,6 +57,8 @@ import {
 import {useVideoPlayer} from 'expo-video';
 import ImmersiveMode from 'react-native-immersive-mode';
 import Orientation from 'react-native-orientation-locker';
+import { NativeModules } from 'react-native';
+const { PythonModule } = NativeModules;
 
 export const STORAGE_DOWNLOAD_URL =
   'https://drive.usercontent.google.com/download?id=19vNn8HKS0J6WTY8D44FefOlcQZparJpz&export=download&confirm=t';
@@ -65,7 +66,7 @@ export const STORAGE_DOWNLOAD_URL =
 export const storage = new MMKVLoader().initialize();
 
 const DOWNLOAD_URL = 'http://localhost:3000/download/';
-const WATCH_URL = 'http://localhost:3000/get-url/';
+// const WATCH_URL = 'http://localhost:3000/get-url/';
 export const APP_TITLE = 'MangoMusic';
 
 const taskRandom = async () => {
@@ -245,6 +246,13 @@ export const useFunction = () => {
     );
 
     enableMusicControl();
+
+    // const runFlaskServer = async () => {
+    //   const startFlask = await PythonModule.startFlask();
+    //   console.log({startFlask});
+    // }
+
+    // runFlaskServer();
 
     return () => {
       subscription.remove();
@@ -498,7 +506,13 @@ export const useFunction = () => {
   const getInfo = useCallback(
     async (videoId?: string) => {
       const isAudioOnly = !showVideo;
-      const url = await (await fetch(`${WATCH_URL}${videoId}`)).json();
+      let url = '';
+      try {
+        const data = JSON.parse(await PythonModule.getInfo(`https://www.youtube.com/watch?v=${videoId}`));
+        url = data.url;
+      } catch (error) {
+        console.error({getInfo: error});
+      }
 
       return {
         url,
@@ -914,21 +928,6 @@ export const useFunction = () => {
     [setContentsData],
   );
   useEffect(() => {
-    nodejs.start('main.js');
-    nodejs.channel.addListener('message', msg => {
-      console.info(msg);
-      if (msg.includes('Error download')) {
-        abortDownload(refDownloadItem.current!);
-      }
-      if (msg.includes('Error statusCode 410')) {
-        abortDownload(refDownloadItem.current!);
-        Alert.alert('Needs login.');
-      }
-      if (msg.includes('Error watch')) {
-        Alert.alert(msg);
-      }
-    });
-
     changeNavigationBarColor('black');
     resetData();
     deleteExistingAPK();
