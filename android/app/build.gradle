@@ -1,6 +1,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: 'com.chaquo.python'
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -89,6 +90,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 155
         versionName "5.3.4"
+        python {
+            pip {
+                install "yt-dlp"
+                // install "flask"
+            }
+        }
     }
     signingConfigs {
         debug {
@@ -115,6 +122,13 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.11"
+        buildPython "C:/Users/coca-dagat/AppData/Local/Programs/Python/Python311/python.exe"
     }
 }
 
